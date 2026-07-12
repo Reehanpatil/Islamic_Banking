@@ -1,1 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamic Banking — A Complete Explainer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#FAF6EC',
+          ink: '#1C1B17',
+          deep: '#0E3B34',
+          emerald: '#1F6F5C',
+          gold: '#B8862E',
+          line: '#E4DCC8',
+          softgold: '#EFE3C4'
+        },
+        fontFamily: {
+          display: ['Amiri', 'serif'],
+          body: ['"IBM Plex Sans"', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#FAF6EC; }
+  .star-pattern {
+    background-image:
+      linear-gradient(30deg, #B8862E 12%, transparent 12.5%, transparent 87%, #B8862E 87.5%, #B8862E),
+      linear-gradient(150deg, #B8862E 12%, transparent 12.5%, transparent 87%, #B8862E 87.5%, #B8862E),
+      linear-gradient(30deg, #B8862E 12%, transparent 12.5%, transparent 87%, #B8862E 87.5%, #B8862E),
+      linear-gradient(150deg, #B8862E 12%, transparent 12.5%, transparent 87%, #B8862E 87.5%, #B8862E),
+      linear-gradient(60deg, #B8862E77 25%, transparent 25.5%, transparent 75%, #B8862E77 75%, #B8862E77),
+      linear-gradient(60deg, #B8862E77 25%, transparent 25.5%, transparent 75%, #B8862E77 75%, #B8862E77);
+    background-size: 44px 76px;
+    background-position: 0 0, 0 0, 22px 38px, 22px 38px, 0 0, 22px 38px;
+  }
+  .num-badge {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .section-title { font-family: 'Amiri', serif; }
+  ::selection { background: #B8862E; color: #FAF6EC; }
+  .toc-link.active { color: #B8862E; border-left-color: #B8862E; }
+  .flow-arrow::after {
+    content: "→";
+    color: #B8862E;
+    font-size: 1.4rem;
+    margin: 0 .5rem;
+  }
+  @media (max-width: 767px) {
+    .flow-arrow::after { content: "↓"; display:block; text-align:center; margin: .25rem 0; }
+  }
+  details > summary { cursor: pointer; }
+  details[open] summary .chev { transform: rotate(90deg); }
+  .chev { transition: transform .15s ease; display:inline-block; }
+  table.doc-table th { font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.03em; text-transform:uppercase; }
+  input[type=range] { accent-color: #1F6F5C; }
+</style>
+</head>
+<body class="font-body text-ink">
 
+<!-- MOBILE TOC TOGGLE -->
+<button id="tocToggle" class="lg:hidden fixed bottom-5 right-5 z-50 bg-deep text-paper w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-lg">☰</button>
+
+<div class="flex max-w-[1400px] mx-auto">
+
+  <!-- SIDEBAR TOC -->
+  <aside id="tocPanel" class="hidden lg:block fixed lg:sticky top-0 h-screen w-72 shrink-0 overflow-y-auto border-r border-line bg-paper/95 backdrop-blur px-6 py-8 z-40">
+    <div class="mb-6">
+      <p class="font-mono text-[10px] tracking-widest uppercase text-emerald">Field Guide</p>
+      <h2 class="section-title text-2xl text-deep leading-tight">Islamic<br>Banking</h2>
+    </div>
+    <nav class="space-y-0.5 text-sm">
+      <a href="#foundation" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">The Foundation</a>
+      <p class="font-mono text-[10px] uppercase tracking-widest text-ink/40 pt-4 pb-1 pl-3">Customer Journey</p>
+      <a href="#s1" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">01 · Opening an account</a>
+      <a href="#s2" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">02 · When you deposit</a>
+      <a href="#s3" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">03 · Where money goes</a>
+      <a href="#s4" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">04 · Revenue w/o riba</a>
+      <p class="font-mono text-[10px] uppercase tracking-widest text-ink/40 pt-4 pb-1 pl-3">The Contracts</p>
+      <a href="#s5" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">05 · Six core models</a>
+      <a href="#s6" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">06 · vs. Conventional</a>
+      <p class="font-mono text-[10px] uppercase tracking-widest text-ink/40 pt-4 pb-1 pl-3">Deposits</p>
+      <a href="#s7" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">07 · Account types</a>
+      <a href="#s8" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">08 · Profit calculator</a>
+      <a href="#s9" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">09 · When there's a loss</a>
+      <p class="font-mono text-[10px] uppercase tracking-widest text-ink/40 pt-4 pb-1 pl-3">Financing</p>
+      <a href="#s10" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">10 · Car / home / biz</a>
+      <a href="#s11" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">11 · Liquidity</a>
+      <a href="#s12" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">12 · Cards & digital</a>
+      <p class="font-mono text-[10px] uppercase tracking-widest text-ink/40 pt-4 pb-1 pl-3">The Full Picture</p>
+      <a href="#s13" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">13 · Salaries & costs</a>
+      <a href="#s14" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">14 · Balance sheet</a>
+      <a href="#s15" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">15 · Side by side</a>
+      <a href="#s16" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">16 · The criticism</a>
+      <a href="#s17" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">17 · Case study</a>
+      <a href="#glossary" class="toc-link block border-l-2 border-line pl-3 py-1.5 text-ink/70 hover:text-gold transition">Glossary</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 min-w-0">
+
+    <!-- HERO -->
+    <header class="relative overflow-hidden bg-deep text-paper">
+      <div class="absolute inset-0 star-pattern opacity-10"></div>
+      <div class="relative max-w-3xl mx-auto px-6 py-24 md:py-32">
+        <p class="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-6">Trade, not interest</p>
+        <h1 class="section-title text-5xl md:text-6xl leading-[1.1] mb-6">Islamic banking,<br>explained end to end.</h1>
+        <p class="text-lg text-paper/80 max-w-xl leading-relaxed">No riba. No lending money to make money. Just real assets, real trade, and real partnership — from the day you open an account to how the bank pays its own staff. This guide walks through all of it, in order.</p>
+        <div class="mt-10 flex flex-wrap gap-3 text-sm font-mono">
+          <span class="px-3 py-1.5 border border-gold/40 rounded-full text-gold">17 sections</span>
+          <span class="px-3 py-1.5 border border-paper/25 rounded-full text-paper/70">Live profit calculator</span>
+          <span class="px-3 py-1.5 border border-paper/25 rounded-full text-paper/70">Full numeric case study</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- FOUNDATION -->
+    <section id="foundation" class="max-w-3xl mx-auto px-6 py-20 scroll-mt-6">
+      <p class="font-mono text-xs tracking-widest uppercase text-emerald mb-3">Before anything else</p>
+      <h2 class="section-title text-3xl text-deep mb-6">What actually makes a bank "Islamic"</h2>
+      <p class="text-ink/80 leading-relaxed mb-8">Three rules reshape everything else in this guide. Because of them, an Islamic bank cannot just lend cash and charge interest — it has to buy and sell real things, lease real things, or become a real business partner.</p>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-white border border-line rounded-xl p-5">
+          <p class="font-mono text-xs text-gold mb-2">RULE 01</p>
+          <p class="font-semibold text-deep mb-1">No Riba</p>
+          <p class="text-sm text-ink/70 leading-relaxed">Money can't earn money by just sitting in a loan. Returns must come from trade, rent, or partnership.</p>
+        </div>
+        <div class="bg-white border border-line rounded-xl p-5">
+          <p class="font-mono text-xs text-gold mb-2">RULE 02</p>
+          <p class="font-semibold text-deep mb-1">No Gharar</p>
+          <p class="text-sm text-ink/70 leading-relaxed">No excessive uncertainty. You can't sell what you don't own, or bet on an unknown outcome.</p>
+        </div>
+        <div class="bg-white border border-line rounded-xl p-5">
+          <p class="font-mono text-xs text-gold mb-2">RULE 03</p>
+          <p class="font-semibold text-deep mb-1">Halal screening</p>
+          <p class="text-sm text-ink/70 leading-relaxed">No financing for alcohol, gambling, pork, conventional insurance, or interest-based businesses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section id="s1" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">01</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">How it works from day one</h2>
+      <p class="text-ink/80 leading-relaxed mb-6">Opening an account looks identical to a conventional bank on the surface — KYC, ID proof, a debit card. But underneath, you're actually choosing between two very different legal contracts.</p>
+
+      <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-0 my-8 text-sm">
+        <div class="bg-white border border-line rounded-lg px-4 py-3 text-center flex-1">Customer walks in</div>
+        <div class="flow-arrow"></div>
+        <div class="bg-white border border-line rounded-lg px-4 py-3 text-center flex-1">KYC & documentation</div>
+        <div class="flow-arrow"></div>
+        <div class="bg-emerald/10 border border-emerald/30 rounded-lg px-4 py-3 text-center flex-1 font-medium text-deep">Choose the contract</div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="border-2 border-line rounded-xl p-5">
+          <p class="font-mono text-xs text-emerald mb-2">CURRENT ACCOUNT</p>
+          <p class="font-semibold mb-2">Qard contract</p>
+          <p class="text-sm text-ink/70 leading-relaxed">You lend the bank your money. It must return it in full, on demand. Zero profit share — it's pure safekeeping.</p>
+        </div>
+        <div class="border-2 border-gold rounded-xl p-5 bg-softgold/20">
+          <p class="font-mono text-xs text-gold mb-2">SAVINGS / INVESTMENT</p>
+          <p class="font-semibold mb-2">Mudarabah contract</p>
+          <p class="text-sm text-ink/70 leading-relaxed">You become an investor. The bank is the fund manager. You pre-agree a <em>profit-sharing ratio</em> — not an interest rate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 & 3 -->
+    <section id="s2" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">02</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">What happens when you deposit</h2>
+      <ul class="space-y-4 text-ink/80 leading-relaxed">
+        <li class="flex gap-3"><span class="text-gold font-mono">→</span><span><strong>Current account (Qard):</strong> the bank now owes this back in full, any time. It earns no profit share — same as a conventional current account paying 0%.</span></li>
+        <li class="flex gap-3"><span class="text-gold font-mono">→</span><span><strong>Savings account (Mudarabah):</strong> your money is pooled with other depositors into a shared investment pool, then deployed into real assets.</span></li>
+      </ul>
+    </section>
+
+    <section id="s3" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">03</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">Where the money actually goes</h2>
+      <p class="text-ink/80 leading-relaxed mb-6">The pool gets converted into ownership of real, tangible things — before the bank can earn anything from it.</p>
+      <div class="overflow-x-auto">
+        <table class="doc-table w-full text-sm border-collapse">
+          <thead><tr class="border-b-2 border-deep text-left">
+            <th class="py-2 pr-4">Deployment</th><th class="py-2 pr-4">Typical % of pool</th><th class="py-2">What it actually is</th>
+          </tr></thead>
+          <tbody class="divide-y divide-line">
+            <tr><td class="py-3 pr-4 font-medium">Murabaha</td><td class="py-3 pr-4 font-mono">40–55%</td><td class="py-3">Buy goods, resell at a markup, installments</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Ijara</td><td class="py-3 pr-4 font-mono">15–25%</td><td class="py-3">Buy assets, lease them, collect rent</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Musharakah/Mudarabah</td><td class="py-3 pr-4 font-mono">5–15%</td><td class="py-3">Co-invest in businesses, share real profit/loss</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Sukuk</td><td class="py-3 pr-4 font-mono">10–20%</td><td class="py-3">Asset-backed certificates, bond-equivalent</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Cash reserves</td><td class="py-3 pr-4 font-mono">5–10%</td><td class="py-3">Kept for withdrawals & regulatory needs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="s4" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">04</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">Revenue, without interest</h2>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div class="bg-white border border-line rounded-lg p-4"><p class="font-semibold text-deep text-sm">Murabaha markup</p><p class="text-xs text-ink/60 mt-1">≈ interest on a loan</p></div>
+        <div class="bg-white border border-line rounded-lg p-4"><p class="font-semibold text-deep text-sm">Ijara rental income</p><p class="text-xs text-ink/60 mt-1">≈ interest on a lease</p></div>
+        <div class="bg-white border border-line rounded-lg p-4"><p class="font-semibold text-deep text-sm">Musharakah profit share</p><p class="text-xs text-ink/60 mt-1">≈ equity / venture returns</p></div>
+        <div class="bg-white border border-line rounded-lg p-4"><p class="font-semibold text-deep text-sm">Fees (Wakala/Ujrah)</p><p class="text-xs text-ink/60 mt-1">≈ bank service fees</p></div>
+      </div>
+      <p class="text-ink/70 text-sm mt-6 leading-relaxed">The income statement ends up looking like a mix of a <em>trading company + leasing company + private equity fund</em> — not a pure lender.</p>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="s5" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">05</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">The six core contracts</h2>
+
+      <div class="space-y-6">
+        <div class="border-l-4 border-emerald pl-5">
+          <p class="font-semibold text-deep">Murabaha — cost-plus sale</p>
+          <p class="text-sm text-ink/70 leading-relaxed mt-1">Bank buys the car for ₹10,00,000, resells it to you for ₹11,50,000 over 5 years. The ₹1,50,000 markup is fixed at signing — it never compounds, even if you pay late.</p>
+          <p class="font-mono text-xs bg-softgold/30 inline-block px-3 py-1.5 rounded mt-2">Selling Price = Cost + Disclosed Profit Margin</p>
+        </div>
+        <div class="border-l-4 border-emerald pl-5">
+          <p class="font-semibold text-deep">Mudarabah — profit-sharing partnership</p>
+          <p class="text-sm text-ink/70 leading-relaxed mt-1">Investors give ₹50L, bank manages it. Agreed split: 60/40. Profit of ₹5L → investors get ₹3L, bank gets ₹2L. A genuine loss is absorbed by the investors — the bank just loses its effort.</p>
+        </div>
+        <div class="border-l-4 border-emerald pl-5">
+          <p class="font-semibold text-deep">Musharakah — joint ownership</p>
+          <p class="text-sm text-ink/70 leading-relaxed mt-1">Common for home finance. Bank + customer co-own the house; the customer pays rent on the bank's share while gradually buying it out.</p>
+          <div class="mt-4">
+            <div class="flex h-6 rounded overflow-hidden text-[10px] font-mono text-paper">
+              <div class="bg-deep flex items-center justify-center" style="width:80%">Bank 80%</div>
+              <div class="bg-gold flex items-center justify-center" style="width:20%">You 20%</div>
+            </div>
+            <p class="text-[11px] text-ink/50 mt-1 font-mono">Month 0</p>
+            <div class="flex h-6 rounded overflow-hidden text-[10px] font-mono text-paper mt-2">
+              <div class="bg-deep flex items-center justify-center" style="width:30%">Bank 30%</div>
+              <div class="bg-gold flex items-center justify-center" style="width:70%">You 70%</div>
+            </div>
+            <p class="text-[11px] text-ink/50 mt-1 font-mono">Year 15 — ownership shifts monthly until it's fully yours</p>
+          </div>
+        </div>
+        <div class="border-l-4 border-emerald pl-5">
+          <p class="font-semibold text-deep">Ijara — leasing</p>
+          <p class="text-sm text-ink/70 leading-relaxed mt-1">Bank buys a ₹20L delivery truck, leases it for ₹40,000/month for 5 years. Bank stays responsible for major repairs — because it's the real owner.</p>
+        </div>
+        <div class="border-l-4 border-emerald pl-5">
+          <p class="font-semibold text-deep">Salam — forward sale</p>
+          <p class="text-sm text-ink/70 leading-relaxed mt-1">Bank pays a farmer ₹5L today for 50 tons of wheat delivered in 6 months, then sells that forward at a better price to a mill — earning the spread.</p>
+        </div>
+        <div class="border-l-4 border-emerald pl-5">
+          <p class="font-semibold text-deep">Istisna — manufacturing contract</p>
+          <p class="text-sm text-ink/70 leading-relaxed mt-1">A ₹2Cr building gets commissioned; the bank pays the contractor in stages as construction progresses, then sells or leases the finished asset.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="s6" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">06</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">Islamic contract vs. conventional product</h2>
+      <div class="overflow-x-auto">
+        <table class="doc-table w-full text-sm border-collapse">
+          <thead><tr class="border-b-2 border-deep text-left"><th class="py-2 pr-4">Islamic</th><th class="py-2 pr-4">Conventional</th><th class="py-2">Key difference</th></tr></thead>
+          <tbody class="divide-y divide-line">
+            <tr><td class="py-3 pr-4 font-medium">Murabaha</td><td class="py-3 pr-4 text-ink/70">Term/auto loan</td><td class="py-3 text-ink/70">Bank owns & sells the asset; fixed markup, not compounding interest</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Mudarabah</td><td class="py-3 pr-4 text-ink/70">Savings interest</td><td class="py-3 text-ink/70">Variable profit share, not a guaranteed rate</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Musharakah</td><td class="py-3 pr-4 text-ink/70">Mortgage</td><td class="py-3 text-ink/70">Bank is co-owner collecting rent, not interest</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Ijara</td><td class="py-3 pr-4 text-ink/70">Lease/auto loan</td><td class="py-3 text-ink/70">Bank bears real ownership risk during the lease</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Sukuk</td><td class="py-3 pr-4 text-ink/70">Bond</td><td class="py-3 text-ink/70">Fractional ownership in a real asset, not pure debt</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Takaful</td><td class="py-3 pr-4 text-ink/70">Insurance</td><td class="py-3 text-ink/70">Mutual risk-sharing pool, not risk sold for premium</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="s7" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">07</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">Savings, FDs, RDs & investment accounts</h2>
+      <div class="grid gap-3">
+        <div class="flex justify-between items-center bg-white border border-line rounded-lg p-4"><span class="font-medium">Current account</span><span class="font-mono text-xs text-ink/60">Qard · 0% return</span></div>
+        <div class="flex justify-between items-center bg-white border border-line rounded-lg p-4"><span class="font-medium">Savings account</span><span class="font-mono text-xs text-ink/60">Mudarabah · variable monthly profit</span></div>
+        <div class="flex justify-between items-center bg-white border border-line rounded-lg p-4"><span class="font-medium">Fixed deposit</span><span class="font-mono text-xs text-ink/60">Mudarabah · longer lock-in, higher ratio</span></div>
+        <div class="flex justify-between items-center bg-white border border-line rounded-lg p-4"><span class="font-medium">Recurring deposit</span><span class="font-mono text-xs text-ink/60">Mudarabah · monthly contributions</span></div>
+        <div class="flex justify-between items-center bg-white border border-line rounded-lg p-4"><span class="font-medium">Investment account</span><span class="font-mono text-xs text-ink/60">Wakala · fee-based, targeted (not guaranteed)</span></div>
+      </div>
+      <p class="text-sm text-ink/60 mt-4 leading-relaxed">Banks often quote an "expected profit rate" for comparability — but legally it's not guaranteed. If the pool underperforms, the actual payout can be lower.</p>
+    </section>
+
+    <!-- SECTION 8 - INTERACTIVE CALCULATOR -->
+    <section id="s8" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">08</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">How your profit is actually calculated</h2>
+      <p class="text-ink/80 leading-relaxed mb-4">Depositors are paid by <strong>weighted balance</strong>, not a fixed rate — bigger balance and longer tenure earn a bigger weight.</p>
+      <p class="font-mono text-xs bg-softgold/30 inline-block px-3 py-2 rounded mb-8">Your Profit = (Your Weighted Balance ÷ Total Weighted Pool) × Distributable Profit</p>
+
+      <div class="bg-deep text-paper rounded-2xl p-6 md:p-8">
+        <p class="font-mono text-xs uppercase tracking-widest text-gold mb-6">Try it — Mudarabah profit split simulator</p>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-6">
+          <div>
+            <label class="text-xs text-paper/60 flex justify-between mb-1"><span>Savings deposit</span><span id="depAVal" class="font-mono text-gold">₹1,00,000</span></label>
+            <input id="depA" type="range" min="0" max="500000" step="10000" value="100000" class="w-full">
+            <p class="text-[11px] text-paper/40 mt-1">Weight ×1.0</p>
+          </div>
+          <div>
+            <label class="text-xs text-paper/60 flex justify-between mb-1"><span>1-year FD</span><span id="depBVal" class="font-mono text-gold">₹1,00,000</span></label>
+            <input id="depB" type="range" min="0" max="500000" step="10000" value="100000" class="w-full">
+            <p class="text-[11px] text-paper/40 mt-1">Weight ×1.3</p>
+          </div>
+          <div>
+            <label class="text-xs text-paper/60 flex justify-between mb-1"><span>5-year FD</span><span id="depCVal" class="font-mono text-gold">₹1,00,000</span></label>
+            <input id="depC" type="range" min="0" max="500000" step="10000" value="100000" class="w-full">
+            <p class="text-[11px] text-paper/40 mt-1">Weight ×1.8</p>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label class="text-xs text-paper/60 flex justify-between mb-1"><span>Total distributable pool profit this period</span><span id="poolVal" class="font-mono text-gold">₹41,000</span></label>
+          <input id="pool" type="range" min="5000" max="200000" step="1000" value="41000" class="w-full">
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 pt-4 border-t border-paper/15">
+          <div class="text-center">
+            <p class="text-[11px] text-paper/50 font-mono uppercase">Savings gets</p>
+            <p id="outA" class="text-2xl font-semibold text-gold">₹0</p>
+            <p id="outAPct" class="text-xs text-paper/40 font-mono">0%</p>
+          </div>
+          <div class="text-center">
+            <p class="text-[11px] text-paper/50 font-mono uppercase">1-yr FD gets</p>
+            <p id="outB" class="text-2xl font-semibold text-gold">₹0</p>
+            <p id="outBPct" class="text-xs text-paper/40 font-mono">0%</p>
+          </div>
+          <div class="text-center">
+            <p class="text-[11px] text-paper/50 font-mono uppercase">5-yr FD gets</p>
+            <p id="outC" class="text-2xl font-semibold text-gold">₹0</p>
+            <p id="outCPct" class="text-xs text-paper/40 font-mono">0%</p>
+          </div>
+        </div>
+      </div>
+      <p class="text-[11px] text-ink/40 mt-3 font-mono">Illustrative weights — real banks set these per their own policy & Shariah board approval.</p>
+    </section>
+
+    <!-- SECTION 9 -->
+    <section id="s9" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">09</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">What if the investment loses money?</h2>
+      <ul class="space-y-3 text-sm text-ink/80 leading-relaxed">
+        <li class="flex gap-3"><span class="text-gold">•</span><span>Murabaha & Ijara prices/rents are fixed at signing — they don't "lose" the way equity can (default risk still exists, like any loan).</span></li>
+        <li class="flex gap-3"><span class="text-gold">•</span><span>In genuine Musharakah/Mudarabah, a real loss (with no negligence) flows through — your profit share could be zero, or principal could be at risk.</span></li>
+        <li class="flex gap-3"><span class="text-gold">•</span><span>In practice, banks hold a <strong>Profit Equalization Reserve</strong> and <strong>Investment Risk Reserve</strong> — built up in good years — to smooth this out, so depositors rarely see a nominal loss.</span></li>
+      </ul>
+    </section>
+
+    <!-- SECTION 10 -->
+    <section id="s10" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">10</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">Car, home, business & personal finance</h2>
+      <div class="overflow-x-auto">
+        <table class="doc-table w-full text-sm border-collapse">
+          <thead><tr class="border-b-2 border-deep text-left"><th class="py-2 pr-4">Need</th><th class="py-2 pr-4">Contract</th><th class="py-2">How</th></tr></thead>
+          <tbody class="divide-y divide-line">
+            <tr><td class="py-3 pr-4 font-medium">Car</td><td class="py-3 pr-4 text-ink/70">Murabaha / Ijara</td><td class="py-3 text-ink/70">Buy & resell at markup, or lease with transfer</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Home</td><td class="py-3 pr-4 text-ink/70">Diminishing Musharakah</td><td class="py-3 text-ink/70">Co-own; pay rent + buy out ownership monthly</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Business</td><td class="py-3 pr-4 text-ink/70">Musharakah / Murabaha</td><td class="py-3 text-ink/70">Real partnership, or inventory sold at markup</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Personal</td><td class="py-3 pr-4 text-ink/70">Tawarruq</td><td class="py-3 text-ink/70">Commodity bought & resold — net effect: cash</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-ink/60 mt-4">Tawarruq is the most debated structure — flagged again in Section 16.</p>
+    </section>
+
+    <!-- SECTION 11 -->
+    <section id="s11" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">11</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">Managing liquidity & withdrawals</h2>
+      <p class="text-ink/80 leading-relaxed mb-4">Money tied up in leased cars and part-owned houses is less liquid than cash. Tools used:</p>
+      <div class="grid sm:grid-cols-2 gap-3 text-sm">
+        <div class="bg-white border border-line rounded-lg p-4"><strong class="text-deep">Cash reserve ratio</strong><p class="text-ink/60 text-xs mt-1">Same regulatory floor as conventional banks</p></div>
+        <div class="bg-white border border-line rounded-lg p-4"><strong class="text-deep">Sukuk holdings</strong><p class="text-ink/60 text-xs mt-1">Tradeable, sellable quickly for cash</p></div>
+        <div class="bg-white border border-line rounded-lg p-4"><strong class="text-deep">Interbank commodity Murabaha</strong><p class="text-ink/60 text-xs mt-1">Islamic alternative to overnight lending</p></div>
+        <div class="bg-white border border-line rounded-lg p-4"><strong class="text-deep">Staggered maturities</strong><p class="text-ink/60 text-xs mt-1">Installments/rentals create predictable inflow</p></div>
+      </div>
+    </section>
+
+    <!-- SECTION 12 -->
+    <section id="s12" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">12</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">ATMs, cards & digital banking</h2>
+      <p class="text-ink/80 leading-relaxed mb-4">ATMs, debit cards, and apps look identical to any bank — compliance lives in the account behind the card, not the tech.</p>
+      <p class="font-medium text-deep mb-2">"Islamic credit cards" work two ways:</p>
+      <ul class="space-y-2 text-sm text-ink/80">
+        <li class="flex gap-3"><span class="text-gold">•</span><span><strong>Ujrah:</strong> fixed membership fee for the facility, not compounding interest</span></li>
+        <li class="flex gap-3"><span class="text-gold">•</span><span><strong>Tawarruq-based:</strong> unpaid balance converted into a fixed-markup trade behind the scenes</span></li>
+        <li class="flex gap-3"><span class="text-gold">•</span><span>Late fees are usually routed to <strong>charity</strong>, not kept as bank profit</span></li>
+      </ul>
+    </section>
+
+    <!-- SECTION 13 & 14 -->
+    <section id="s13" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">13</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">Salaries & operating costs</h2>
+      <p class="text-ink/80 leading-relaxed">Staff, rent, tech, marketing, and compliance are paid from the <strong>bank's own margin</strong> — its Mudarib fee, Murabaha markup, Ijara rental, and service fees — never from depositor principal. Every Islamic bank also runs a <strong>Shariah Supervisory Board</strong> that reviews every product, an operational cost unique to this model.</p>
+    </section>
+
+    <section id="s14" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">14</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">A full balance sheet, in numbers</h2>
+      <p class="text-xs font-mono text-ink/50 mb-3 uppercase tracking-wide">Al-Amin Islamic Bank · ₹ Crore</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <table class="doc-table w-full text-sm border-collapse">
+            <thead><tr class="border-b-2 border-deep text-left"><th class="py-2">Assets</th><th class="py-2 text-right">₹Cr</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              <tr><td class="py-2">Cash reserves</td><td class="py-2 text-right font-mono">50</td></tr>
+              <tr><td class="py-2">Murabaha receivables</td><td class="py-2 text-right font-mono">300</td></tr>
+              <tr><td class="py-2">Ijara assets</td><td class="py-2 text-right font-mono">150</td></tr>
+              <tr><td class="py-2">Musharakah investments</td><td class="py-2 text-right font-mono">100</td></tr>
+              <tr><td class="py-2">Sukuk holdings</td><td class="py-2 text-right font-mono">150</td></tr>
+              <tr><td class="py-2">Fixed assets</td><td class="py-2 text-right font-mono">50</td></tr>
+              <tr class="font-semibold text-deep border-t-2 border-deep"><td class="py-2">Total</td><td class="py-2 text-right font-mono">800</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <table class="doc-table w-full text-sm border-collapse">
+            <thead><tr class="border-b-2 border-deep text-left"><th class="py-2">Liabilities & Equity</th><th class="py-2 text-right">₹Cr</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              <tr><td class="py-2">Current accounts (Qard)</td><td class="py-2 text-right font-mono">150</td></tr>
+              <tr><td class="py-2">Savings (Mudarabah)</td><td class="py-2 text-right font-mono">350</td></tr>
+              <tr><td class="py-2">Fixed deposits</td><td class="py-2 text-right font-mono">250</td></tr>
+              <tr><td class="py-2">Profit equalization reserve</td><td class="py-2 text-right font-mono">15</td></tr>
+              <tr><td class="py-2">Investment risk reserve</td><td class="py-2 text-right font-mono">10</td></tr>
+              <tr><td class="py-2">Shareholders' equity</td><td class="py-2 text-right font-mono">25</td></tr>
+              <tr class="font-semibold text-deep border-t-2 border-deep"><td class="py-2">Total</td><td class="py-2 text-right font-mono">800</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col md:flex-row items-center text-xs md:text-sm">
+        <div class="bg-white border border-line rounded-lg px-4 py-3 text-center flex-1">Deposits in (Qard + Mudarabah)</div>
+        <div class="flow-arrow"></div>
+        <div class="bg-white border border-line rounded-lg px-4 py-3 text-center flex-1">Murabaha, Ijara, Musharakah, Sukuk</div>
+        <div class="flow-arrow"></div>
+        <div class="bg-white border border-line rounded-lg px-4 py-3 text-center flex-1">Installments & rentals flow back</div>
+        <div class="flow-arrow"></div>
+        <div class="bg-softgold/40 border border-gold/40 rounded-lg px-4 py-3 text-center flex-1 font-medium text-deep">Split: depositors ⇄ bank margin</div>
+      </div>
+    </section>
+
+    <!-- SECTION 15 -->
+    <section id="s15" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">15</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">Islamic vs. conventional, side by side</h2>
+      <div class="overflow-x-auto">
+        <table class="doc-table w-full text-sm border-collapse">
+          <thead><tr class="border-b-2 border-deep text-left"><th class="py-2 pr-4">Dimension</th><th class="py-2 pr-4">Islamic</th><th class="py-2">Conventional</th></tr></thead>
+          <tbody class="divide-y divide-line">
+            <tr><td class="py-3 pr-4 font-medium">Core mechanism</td><td class="py-3 pr-4 text-ink/70">Trade, lease, partnership</td><td class="py-3 text-ink/70">Interest-based lending</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Risk-sharing</td><td class="py-3 pr-4 text-ink/70">Depositors can share losses</td><td class="py-3 text-ink/70">Principal + interest guaranteed</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Asset backing</td><td class="py-3 pr-4 text-ink/70">Every deal tied to a real asset</td><td class="py-3 text-ink/70">Can be pure cash lending</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Return</td><td class="py-3 pr-4 text-ink/70">Variable, pool-based</td><td class="py-3 text-ink/70">Fixed/guaranteed rate</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Complexity</td><td class="py-3 pr-4 text-ink/70">Higher — multi-contract deals</td><td class="py-3 text-ink/70">Simpler — single loan agreement</td></tr>
+            <tr><td class="py-3 pr-4 font-medium">Late payment</td><td class="py-3 pr-4 text-ink/70">Usually → charity</td><td class="py-3 text-ink/70">Retained as penalty interest</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 16 -->
+    <section id="s16" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">16</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">"Isn't this just interest with extra steps?"</h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white border border-line rounded-xl p-5">
+          <p class="font-mono text-xs text-gold mb-3 uppercase tracking-wide">The criticism</p>
+          <ul class="space-y-2 text-sm text-ink/70 leading-relaxed">
+            <li>Murabaha markups are often benchmarked to conventional rates (LIBOR/KIBOR + spread)</li>
+            <li>Tawarruq exists purely to generate cash — the commodity trade is a formality</li>
+            <li>Smoothing reserves make payouts feel like a stable interest rate</li>
+          </ul>
+        </div>
+        <div class="bg-emerald/5 border border-emerald/30 rounded-xl p-5">
+          <p class="font-mono text-xs text-emerald mb-3 uppercase tracking-wide">The response</p>
+          <ul class="space-y-2 text-sm text-ink/70 leading-relaxed">
+            <li>Legal form matters — real ownership & risk transfer differ from a loan even if pricing looks similar</li>
+            <li>Benchmarking to a rate is a pricing yardstick, not the contract's nature</li>
+            <li>Reform movements within Islamic finance itself push for more genuine risk-sharing (Musharakah) over Murabaha/Tawarruq</li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-xs text-ink/50 mt-4 leading-relaxed">This is a genuinely contested debate — both sides are widely published positions within Islamic finance scholarship itself, not just external criticism.</p>
+    </section>
+
+    <!-- SECTION 17 - CASE STUDY -->
+    <section id="s17" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <span class="num-badge text-5xl text-softgold font-bold">17</span>
+      <h2 class="section-title text-3xl text-deep mt-2 mb-6">Case study: 1,000 customers, one year</h2>
+      <p class="font-mono text-xs uppercase tracking-widest text-emerald mb-6">"Noor Islamic Bank" — Year 1</p>
+
+      <p class="font-medium text-deep mb-2">Step 1 — Deposit base</p>
+      <table class="doc-table w-full text-sm border-collapse mb-8">
+        <thead><tr class="border-b-2 border-deep text-left"><th class="py-2 pr-4">Account</th><th class="py-2 pr-4">Customers</th><th class="py-2">Total deposits</th></tr></thead>
+        <tbody class="divide-y divide-line">
+          <tr><td class="py-2 pr-4">Current (Qard)</td><td class="py-2 pr-4 font-mono">400</td><td class="py-2 font-mono">₹2,00,00,000</td></tr>
+          <tr><td class="py-2 pr-4">Savings (Mudarabah)</td><td class="py-2 pr-4 font-mono">450</td><td class="py-2 font-mono">₹4,50,00,000</td></tr>
+          <tr><td class="py-2 pr-4">FD 1-yr</td><td class="py-2 pr-4 font-mono">100</td><td class="py-2 font-mono">₹3,00,00,000</td></tr>
+          <tr><td class="py-2 pr-4">FD 5-yr</td><td class="py-2 pr-4 font-mono">50</td><td class="py-2 font-mono">₹2,50,00,000</td></tr>
+          <tr class="font-semibold text-deep border-t-2 border-deep"><td class="py-2 pr-4">Total</td><td class="py-2 pr-4 font-mono">1,000</td><td class="py-2 font-mono">₹12,00,00,000</td></tr>
+        </tbody>
+      </table>
+
+      <p class="font-medium text-deep mb-2">Step 2 — Deploying the ₹10Cr Mudarabah pool</p>
+      <table class="doc-table w-full text-sm border-collapse mb-8">
+        <thead><tr class="border-b-2 border-deep text-left"><th class="py-2 pr-4">Deployment</th><th class="py-2 pr-4">Amount</th><th class="py-2">Income</th></tr></thead>
+        <tbody class="divide-y divide-line">
+          <tr><td class="py-2 pr-4">Murabaha</td><td class="py-2 pr-4 font-mono">₹4.5Cr</td><td class="py-2 font-mono">₹54,00,000</td></tr>
+          <tr><td class="py-2 pr-4">Ijara</td><td class="py-2 pr-4 font-mono">₹2.5Cr</td><td class="py-2 font-mono">₹25,00,000</td></tr>
+          <tr><td class="py-2 pr-4">Musharakah</td><td class="py-2 pr-4 font-mono">₹1.5Cr</td><td class="py-2 font-mono">₹22,50,000</td></tr>
+          <tr><td class="py-2 pr-4">Sukuk</td><td class="py-2 pr-4 font-mono">₹1.5Cr</td><td class="py-2 font-mono">₹12,00,000</td></tr>
+          <tr class="font-semibold text-deep border-t-2 border-deep"><td class="py-2 pr-4">Total</td><td class="py-2 pr-4 font-mono">₹10Cr</td><td class="py-2 font-mono">₹1,13,50,000</td></tr>
+        </tbody>
+      </table>
+
+      <p class="font-medium text-deep mb-2">Step 3 — The 65/35 split</p>
+      <div class="grid sm:grid-cols-2 gap-4 mb-8">
+        <div class="bg-softgold/30 border border-gold/40 rounded-xl p-5 text-center">
+          <p class="font-mono text-xs text-gold uppercase mb-1">Depositors (65%)</p>
+          <p class="text-2xl font-semibold text-deep">₹72,29,950</p>
+        </div>
+        <div class="bg-deep/5 border border-deep/20 rounded-xl p-5 text-center">
+          <p class="font-mono text-xs text-emerald uppercase mb-1">Bank (35%)</p>
+          <p class="text-2xl font-semibold text-deep">₹38,93,050</p>
+        </div>
+      </div>
+
+      <p class="font-medium text-deep mb-2">Step 4 — Bank's own P&L for the year</p>
+      <table class="doc-table w-full text-sm border-collapse mb-4">
+        <tbody class="divide-y divide-line">
+          <tr><td class="py-2">Mudarib fee + fee income</td><td class="py-2 text-right font-mono">₹46,93,050</td></tr>
+          <tr><td class="py-2">Salaries (25 staff)</td><td class="py-2 text-right font-mono">−₹22,00,000</td></tr>
+          <tr><td class="py-2">Rent, utilities, IT</td><td class="py-2 text-right font-mono">−₹9,00,000</td></tr>
+          <tr><td class="py-2">Shariah board & compliance</td><td class="py-2 text-right font-mono">−₹2,50,000</td></tr>
+          <tr><td class="py-2">Marketing & misc.</td><td class="py-2 text-right font-mono">−₹3,00,000</td></tr>
+          <tr><td class="py-2">Reserve transfer</td><td class="py-2 text-right font-mono">−₹2,00,000</td></tr>
+          <tr class="font-semibold text-deep border-t-2 border-deep"><td class="py-2">Net profit to shareholders</td><td class="py-2 text-right font-mono">₹8,43,050</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm text-ink/60 leading-relaxed">The 400 current-account customers earned zero profit share on their ₹2Cr — but it was available on demand, and gave the bank a free liquidity cushion alongside its reserves.</p>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="glossary" class="max-w-3xl mx-auto px-6 py-16 scroll-mt-6 border-t border-line">
+      <p class="font-mono text-xs tracking-widest uppercase text-emerald mb-3">Quick reference</p>
+      <h2 class="section-title text-3xl text-deep mb-6">Glossary</h2>
+      <div class="divide-y divide-line border-t border-b border-line">
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Riba</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Interest / usury — forbidden.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Gharar</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Excessive uncertainty in a contract — forbidden.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Qard</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Interest-free loan.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Mudarabah</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Profit-sharing: one side provides capital, the other manages it.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Musharakah</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Joint venture — both sides provide capital and share profit/loss.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Murabaha</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Cost-plus sale with a disclosed markup.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Ijara</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Lease.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Salam</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Forward sale — full payment upfront, delivery later.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Istisna</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Manufacturing/construction contract with staged payment.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Sukuk</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Asset-backed, bond-equivalent certificate.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Takaful</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Mutual, cooperative insurance.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Tawarruq</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Commodity Murabaha used to generate cash — the most debated structure.</p></details>
+        <details class="group py-3"><summary class="flex justify-between items-center font-medium text-deep"><span>Wakala</span><span class="chev text-gold">›</span></summary><p class="text-sm text-ink/70 pt-2 pb-1">Agency contract — the bank acts on your behalf for a fee.</p></details>
+      </div>
+    </section>
+
+    <footer class="max-w-3xl mx-auto px-6 py-16 border-t border-line">
+      <p class="text-xs text-ink/40 leading-relaxed">This page is educational and general in nature. Actual product structures, profit-sharing ratios, and regulatory requirements vary by country, regulator, and individual bank Shariah board rulings.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Mobile TOC toggle
+  const tocToggle = document.getElementById('tocToggle');
+  const tocPanel = document.getElementById('tocPanel');
+  tocToggle.addEventListener('click', () => {
+    tocPanel.classList.toggle('hidden');
+    tocPanel.classList.toggle('fixed');
+    tocPanel.classList.toggle('inset-0');
+    tocPanel.classList.toggle('z-50');
+    tocPanel.classList.toggle('w-full');
+    tocPanel.classList.toggle('h-full');
+    tocPanel.classList.toggle('block');
+  });
+  tocPanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    if (window.innerWidth < 1024) {
+      tocPanel.classList.add('hidden');
+    }
+  }));
+
+  // Scroll-spy for TOC
+  const sections = document.querySelectorAll('main section[id]');
+  const links = document.querySelectorAll('.toc-link');
+  const spy = () => {
+    let current = '';
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= 120) current = sec.id;
+    });
+    links.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  };
+  window.addEventListener('scroll', spy);
+  spy();
+
+  // Profit split calculator
+  const depA = document.getElementById('depA');
+  const depB = document.getElementById('depB');
+  const depC = document.getElementById('depC');
+  const pool = document.getElementById('pool');
+
+  const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  function calc() {
+    const a = Number(depA.value), b = Number(depB.value), c = Number(depC.value), p = Number(pool.value);
+    document.getElementById('depAVal').textContent = fmt(a);
+    document.getElementById('depBVal').textContent = fmt(b);
+    document.getElementById('depCVal').textContent = fmt(c);
+    document.getElementById('poolVal').textContent = fmt(p);
+
+    const wA = a * 1.0, wB = b * 1.3, wC = c * 1.8;
+    const totalW = wA + wB + wC;
+
+    const outA = totalW > 0 ? (wA / totalW) * p : 0;
+    const outB = totalW > 0 ? (wB / totalW) * p : 0;
+    const outC = totalW > 0 ? (wC / totalW) * p : 0;
+
+    document.getElementById('outA').textContent = fmt(outA);
+    document.getElementById('outB').textContent = fmt(outB);
+    document.getElementById('outC').textContent = fmt(outC);
+
+    document.getElementById('outAPct').textContent = a > 0 ? ((outA / a) * 100).toFixed(2) + '% return' : '—';
+    document.getElementById('outBPct').textContent = b > 0 ? ((outB / b) * 100).toFixed(2) + '% return' : '—';
+    document.getElementById('outCPct').textContent = c > 0 ? ((outC / c) * 100).toFixed(2) + '% return' : '—';
+  }
+  [depA, depB, depC, pool].forEach(el => el.addEventListener('input', calc));
+  calc();
+</script>
+
+</body>
+</html>
